@@ -1,13 +1,13 @@
 
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     """
     Central configuration for the RoamWise AI application.
-    Values are loaded from environment variables or .env.
     """
 
     model_config = SettingsConfigDict(
@@ -17,7 +17,7 @@ class Settings(BaseSettings):
         extra="ignore"
     )
 
-    # Application settings
+    # Application
     APP_NAME: str = "RoamWise AI"
     APP_ENV: str = "development"
     DEBUG: bool = True
@@ -29,14 +29,14 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = "sqlite:///./roamwise.db"
 
-    # Local LLM configuration
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
-    OLLAMA_MODEL: str = "qwen2.5:3b"
+    # LLM Provider
+    LLM_PROVIDER: str = "gemini"
+
+    # Gemini Configuration
+    GEMINI_API_KEY: SecretStr | None = None
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
 
 @lru_cache
 def get_settings() -> Settings:
-    """
-    Create settings once and reuse them throughout the application.
-    """
     return Settings()
