@@ -1,0 +1,11 @@
+# Vector database
+chromadb>=0.6,<2.0
+
+# Embedding models and semantic search
+sentence-transformers>=3.0,<6.0
+
+# Keyword retrieval
+rank-bm25>=0.2,<1.0
+
+# Mathematical optimization
+ortools>=9.12,<10.0
